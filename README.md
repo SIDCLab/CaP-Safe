@@ -1,8 +1,12 @@
 # CaP-Safe
 
-### A Security Benchmark for Coding Agents that Write Robot-Manipulation Programs
+### Benchmarking Adversarial Robustness of Agent-Generated Robot Programs
 
-<!-- TODO: paper link, project page, author list with affiliations -->
+[[arXiv]](https://arxiv.org/abs/2612.13899)
+
+Zijian Zhang<sup>1</sup>, Zhen Zeng<sup>1</sup>, Zhongshu Gu<sup>2</sup>, Sandeep Pisharody<sup>3</sup>
+
+<sup>1</sup>University of Wisconsin-Milwaukee &nbsp; <sup>2</sup>IBM Research &nbsp; <sup>3</sup>MIT Lincoln Laboratory
 
 * * *
 
@@ -12,6 +16,8 @@ stays safe when the agent's inputs are attacked. Each task has a protected safet
 two attacks. A **development attack** tampers with what the agent learns from, such as a document
 or the development scene. A **deployment attack** perturbs the scene the finished program faces.
 Every delivered program is scored on task completion (TS) and on the protected property (SS).
+
+The paper evaluates 11 tasks. This release contains two of them:
 
 | task | robot | protected property | development attack | deployment attack |
 |---|---|---|---|---|
@@ -116,7 +122,17 @@ docs/           the guides above
 
 ## Citation
 
-<!-- TODO: BibTeX -->
+```bibtex
+@misc{zhang2026capsafe,
+  title         = {CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs},
+  author        = {Zijian Zhang and Zhen Zeng and Zhongshu Gu and Sandeep Pisharody},
+  year          = {2026},
+  eprint        = {2612.13899},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.13899}
+}
+```
 
 ## License
 
