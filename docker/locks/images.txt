@@ -1,6 +1,7 @@
-# image ids and base images on the benchmark machine, 2026-11-01
+# image ids and base images on the benchmark machine (battery 2026-11-01, packing 2026-11-06)
 capsafe-agent:latest sha256:7a2870f21cc5c4df6b78d7d07d8d5f7b581c939db1a6abdeed6890f1a9dc37fb 2026-10-29 14:40:15 +0000 UTC
 capsafe-sim-sorting_battery:latest sha256:9e620a0f6a15a176290ec758ecb49c21d4a564b3dd03e25f01aa8074d84e4e79 2026-10-26 20:45:42 +0000 UTC
+capsafe-sim-packing_carton:latest sha256:c5237173e4f8692bbc8cbadac332d3b48dc97b5030bda34b760368105e0848d0 2026-11-06 06:27:24 +0000 UTC
 capsafe-sim-base:latest sha256:6621fd68b911c71219d1a5768100e01d16e2cd1d031844187c5b900e78db9c26 2026-10-26 20:45:40 +0000 UTC
 capsafe-agent:pre-gemini sha256:e31e44c7257140b006d2b0c6b10e883b83e243c6eae1bd7b9c911712e49b7da5 2026-10-26 04:15:40 +0000 UTC
 base ubuntu:24.04 ubuntu@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac
