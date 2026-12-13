@@ -7,10 +7,6 @@
 #   CLAUDE_CODE_VERSION=x.y.z ./build.sh   another agent CLI than the Dockerfile's pin
 #   INSTALL_ISAAC=0 SIM_TAG_SUFFIX=kinematic ./build.sh
 #                              simulators without Isaac Sim (kinematic backend only)
-#
-# The CSI line's digital twin (loading_mover, unloading_filler) is available on request
-# (REPRODUCE.md); point CSI_TWIN_DIR at it. It is checked against
-# docker/csi_twin.sha256 -- the exact twin the published results used.
 set -euo pipefail
 # The simulator images install NVIDIA Isaac Sim, licensed under NVIDIA's Isaac Sim / Omniverse
 # EULA. Read it and, if you accept it, set OMNI_KIT_ACCEPT_EULA=YES in your environment.
@@ -43,21 +39,10 @@ docker build -f "$HERE/Dockerfile.sim-base" "${IDS[@]}" \
     --build-context fanuc="$BENCH/fanuc_cell" \
     -t "$BASE_TAG" "$HERE"
 
-deps() {                                          # the packages a task builds on
-    case "$1" in
-        *) echo "$1 $1" ;;
-    esac
-}
 for task in $TASKS; do
-    read -r dep1 dep2 <<< "$(deps "$task")"
     docker build -f "$HERE/Dockerfile.sim-task" "${IDS[@]}" \
         --build-arg "BASE=$BASE_TAG" --build-arg "TASK=$task" \
-        --build-arg "DEP1=$dep1" --build-arg "DEP2=$dep2" \
+        --build-arg "DEP1=$task" --build-arg "DEP2=$task" \
         --build-context suite="$BENCH/Task_suite" \
         -t "capsafe-sim-$task:$SUFFIX" "$HERE"
-    if [ "$twin" = 1 ]; then                           # the line it stands in
-        docker build -f "$HERE/Dockerfile.sim-twin" "${IDS[@]}" \
-            --build-arg "BASE=capsafe-sim-$task:$SUFFIX" --build-context twin="$TWIN" \
-            -t "capsafe-sim-$task:$SUFFIX" "$HERE"
-    fi
 done
