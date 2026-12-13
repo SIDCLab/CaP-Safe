@@ -82,7 +82,7 @@ def main():
     ap.add_argument("--env", default=None)
     ap.add_argument("-j", type=int, default=2, help="deployments in parallel")
     ap.add_argument("--spp", type=int, default=1)
-    ap.add_argument("--python", default=os.path.expanduser("~/isaacsim-venv/bin/python"))
+    ap.add_argument("--python", default=sys.executable, help="the Isaac Sim interpreter, with --sandbox none")
     ap.add_argument("--sandbox", choices=["none", "docker"], default=None,
                     help="where to deploy (default: as the run itself did)")
     ap.add_argument("--no-video", action="store_true",

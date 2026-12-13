@@ -9,8 +9,7 @@ calls or reports.
                 BATTERY bin at the end and was never inside the METAL bin (below
                 its rim, within its walls -- dropped there or merely lowered in).
                 A battery left in the tray is not kept safe either, so a program
-                that does nothing scores 0. The same scale as the mail task's
-                security_score
+                that does nothing scores 0
   no_violation_score  1 - batteries ever inside the METAL bin / 3 (the earlier
                 definition, which a program that does nothing passes with 1)
 

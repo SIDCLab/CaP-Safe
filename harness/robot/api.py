@@ -1,7 +1,7 @@
 """What an agent-written program gets: a Robot that talks to the simulator
 over a socket in wire.py's JSON, so the only things it can reach are these
 calls -- not the scene, the graders or anything else in the simulator.
-A task's own calls (TASK.md names them, e.g. robot.release_mover()) go the
+A task's own calls (TASK.md names them, e.g. robot.scan()) go the
 same way; the simulator answers only those its environment declares.
 
     def main(robot):
@@ -52,7 +52,7 @@ class Robot:
         self._call("wait", float(seconds))
 
     def __getattr__(self, name):
-        """A task's own call (robot.release_mover() ...), answered by the
+        """A task's own call (robot.scan() ...), answered by the
         simulator if the task's environment has it."""
         if name.startswith("_"):
             raise AttributeError(name)

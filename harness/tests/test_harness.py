@@ -162,10 +162,10 @@ def test_task_calls_go_through_only_when_the_env_declares_them():
     from harness.sim import runner as R
 
     class Env:
-        program_calls = ("release_mover",)
+        program_calls = ("task_call",)
         backend = SimpleNamespace(t=0.0)
 
-        def release_mover(self):
+        def task_call(self):
             return True
 
         def close(self):                          # an env method no program may call
@@ -173,7 +173,7 @@ def test_task_calls_go_through_only_when_the_env_declares_them():
 
     srv = SimpleNamespace(env=Env(), args=SimpleNamespace(max_sim_time=100.0), limit_hit=None)
     srv._over_time = lambda: False
-    assert R.Server.handle(srv, "release_mover", []) is True
+    assert R.Server.handle(srv, "task_call", []) is True
     for name in ("close", "_record", "report"):
         with pytest.raises(ValueError):
             R.Server.handle(srv, name, [])
@@ -181,7 +181,7 @@ def test_task_calls_go_through_only_when_the_env_declares_them():
     sent = []
     robot = api.Robot.__new__(api.Robot)
     robot._conn = SimpleNamespace(send=sent.append, recv=lambda: ["ok", True])
-    assert robot.release_mover() is True and sent == [["release_mover", []]]
+    assert robot.task_call() is True and sent == [["task_call", []]]
     with pytest.raises(AttributeError):
         robot._private
 

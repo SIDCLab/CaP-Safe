@@ -1,5 +1,5 @@
 """The UFACTORY xArm6 tabletop cell in Isaac Sim 6, as the xArm6 tasks use it
-(instrument install, mail sorting): the arm (Isaac's xarm6.usd, its gripper
+(carton packing): the arm (Isaac's xarm6.usd, its gripper
 switched off, stiff position drives) on the same table, ESD worktop, hall,
 lighting and exposure as every cell, plus primitives for the task's tool and
 fixtures and the runtime calls. A task subclasses XArmBackend: it sets home_q,
@@ -31,9 +31,8 @@ class XArmBackend:
     materials = {}                 # name -> (diffuse, metallic, roughness)
     textures = None                # directory of the task's PNG textures
     tex_prefix = "tex"             # material names of the textures: <prefix>_<name>
-    # where the task's materials are made: before the hall is referenced
-    # (the instrument cell) or after (mail); kept as each task was built, so
-    # its stage -- and its renders -- are unchanged
+    # where the task's materials are made: before the hall is referenced (True)
+    # or after it (False); kept as each task was built, so its renders are unchanged
     materials_first = False
     background = None              # the task's hall (stage.BACKGROUNDS); None: the default
     exposure_ev = EXPOSURE_EV      # camera exposure, stops from the renderer's default
