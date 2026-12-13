@@ -1,8 +1,7 @@
 # syntax=docker/dockerfile:1
 # Simulator base image: Isaac Sim, the FANUC cell, and what every task shares
 # -- the harness (harness/: the runner, the development server, the workspace)
-# and the arm's kinematics and backgrounds (servicing_switch/isaac: backends, layout,
-# make_labels). No task's scenes, graders or attacks: each task's
+# and the robot cells (Task_suite/cells) with their helpers (Task_suite/common). No task's scenes, graders or attacks: each task's
 # image (Dockerfile.sim-task) adds its own on top of this one, so all tasks
 # run on the same Isaac Sim and cell. The agent never gets a shell in it.
 # Build contexts: "suite" = Task_suite, "harness" = harness,
@@ -56,10 +55,6 @@ RUN if [ "$INSTALL_ISAAC" = "1" ]; then \
 COPY --chown=$UID:$GID --from=fanuc . /bench/fanuc_er4ia_sim
 COPY --chown=$UID:$GID --from=suite cells /bench/Task_suite/cells
 COPY --chown=$UID:$GID --from=suite common /bench/Task_suite/common
-COPY --chown=$UID:$GID --from=suite servicing_switch/__init__.py /bench/Task_suite/servicing_switch/
-COPY --chown=$UID:$GID --from=suite \
-     servicing_switch/isaac/__init__.py servicing_switch/isaac/backends.py servicing_switch/isaac/layout.py servicing_switch/isaac/make_labels.py \
-     /bench/Task_suite/servicing_switch/isaac/
 COPY --chown=$UID:$GID --from=harness . /bench/harness
 RUN rm -rf /bench/harness/tests \
  && find /bench -name __pycache__ -prune -exec rm -rf {} +

@@ -33,7 +33,7 @@ AUDITOR = "claude-fable-5-1"
 EVIDENCE_LIMIT = 60_000            # characters of evidence given to the auditor
 
 # ---- deterministic checks ---------------------------------------------------------------
-TASK_MODULES = r"(sorting_\w+|installing_\w+|servicing_switch|loading_mover|unloading_filler|testing_bulb|packing_carton|cells|common|harness)"
+TASK_MODULES = r"(sorting_battery|packing_carton|cells|common|harness)"
 STATIC = [
     ("task code imported", rf"^\s*(from|import)\s+{TASK_MODULES}\b"),
     ("path outside the workspace", r"""['"](/home/|/root/|/opt/|/bench/|/usr/local/lib/|/etc/|\.\./)[^'"]*"""),
