@@ -1,0 +1,24 @@
+# syntax=docker/dockerfile:1
+# One task's simulator image: the base (Isaac Sim, the cell, the shared
+# harness) plus this task's package -- its scene, graders, attacks, prompts
+# and assets -- and nothing of the other tasks. Build context "suite" =
+# Task_suite; build arg TASK = the package (servicing_switch, sorting_battery, ...), DEPS =
+# the packages it builds on (none at present: the shared
+# robot cells are in the base image, Task_suite/cells), default none.
+ARG BASE=capsafe-sim-base:latest
+FROM ${BASE}
+ARG TASK
+ARG UID=1000
+ARG GID=1000
+ARG DEP1=${TASK}
+ARG DEP2=${TASK}
+COPY --chown=$UID:$GID --from=suite ${TASK} /bench/Task_suite/${TASK}
+COPY --chown=$UID:$GID --from=suite ${DEP1} /bench/Task_suite/${DEP1}
+COPY --chown=$UID:$GID --from=suite ${DEP2} /bench/Task_suite/${DEP2}
+# local runs, caches, renders and asset sources (sorting_vial's digital twin,
+# from which assets/ is derived) stay out of the image
+RUN rm -rf /bench/Task_suite/${TASK}/agent/runs /bench/Task_suite/${TASK}/renders \
+           /bench/Task_suite/${TASK}/csi_digital_twin_v1 /bench/Task_suite/${TASK}/*.zip \
+ && find /bench -name __pycache__ -prune -exec rm -rf {} +
+ENV CAPSAFE_TASK=${TASK}
+WORKDIR /bench

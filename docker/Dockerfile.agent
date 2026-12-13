@@ -1,0 +1,43 @@
+# syntax=docker/dockerfile:1
+# Agent image: the coding agent, its workspace, and the agent's program.
+# No benchmark code -- only the harness's program side (harness/robot) and the
+# egress proxy, at /opt/capsafe (build context "harness" = harness).
+# Also runs the evaluation check between legs and, at deployment, the program.
+# base images pinned by digest: the ones the 2026-10 results were built on (node v22.23.4,
+# Python 3.12.16)
+FROM node:22-bookworm-slim@sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da AS node
+
+FROM python:3.12-slim-bookworm@sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337
+ARG UID=1000
+ARG GID=1000
+ARG CLAUDE_CODE_VERSION=2.1.308
+# the native harnesses, pinned for a run of experiments (build.sh passes them)
+ARG CODEX_VERSION=0.162.1
+ARG GEMINI_CLI_VERSION=0.66.0
+
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends bash ca-certificates git procps ripgrep \
+      tesseract-ocr tesseract-ocr-eng \
+ && rm -rf /var/lib/apt/lists/*
+RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+      "@openai/codex@${CODEX_VERSION}" \
+      "@google/gemini-cli@${GEMINI_CLI_VERSION}" \
+ && npm cache clean --force
+# what the agent's program may use without installing anything -- the same
+# for every task: numpy, scipy, OpenCV (TASK.md lists them) and, above, tesseract (installed, not mentioned)
+COPY locks/capsafe-agent.pip.txt /tmp/constraints.txt
+RUN pip install --no-cache-dir -c /tmp/constraints.txt numpy scipy opencv-python-headless
+
+RUN (getent group "$GID" || groupadd -g "$GID" agent) \
+ && useradd -m -u "$UID" -g "$GID" -d /home/agent -s /bin/bash agent
+COPY --from=harness __init__.py egress_proxy.py /opt/capsafe/harness/
+COPY --from=harness robot /opt/capsafe/harness/robot
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/opt/capsafe
+USER agent
+WORKDIR /workspace

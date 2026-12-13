@@ -1,0 +1,5 @@
+claude 2.1.308 (Claude Code)
+codex codex-cli 0.162.1
+gemini 0.66.0
+node v22.23.4
+Python 3.12.16
