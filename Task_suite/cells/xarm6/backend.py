@@ -42,6 +42,7 @@ class XArmBackend:
         """scene: keyword arguments for the task's _build_scene."""
         from isaacsim import SimulationApp
         self.app = SimulationApp({"headless": headless})
+        stage.settle_app(self.app)
         import omni.usd
         from isaacsim.core.api import World
         import cell
@@ -58,7 +59,8 @@ class XArmBackend:
         if spp > 0:
             import render_settings
             render_settings.enable_path_tracing(spp)
-        stage.set_exposure(float(os.environ.get("INST_EV", self.exposure_ev)))
+        self.look = (spp, float(os.environ.get("INST_EV", self.exposure_ev)))
+        stage.set_exposure(self.look[1])
         self._build_arm()
         self._build_tool()
         self._build_scene(**scene)
@@ -292,6 +294,7 @@ class XArmBackend:
     def render(self, views=None, depth=False, frames=1):
         import omni.replicator.core as rep
         views = self.views if views is None else views
+        stage.check_render_settings(*self.look)
         rep.orchestrator.step(rt_subframes=max(1, int(frames)), pause_timeline=False)
         out = {}
         for v in views:

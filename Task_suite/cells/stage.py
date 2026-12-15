@@ -98,6 +98,41 @@ def set_exposure(ev):
     s.set("/rtx/post/tonemap/fNumber", float(f) * (2.0 ** (-ev / 2.0)))
 
 
+def settle_app(app, timeout=1800.0):
+    """Wait for the renderer, then open the stage the cell is built in.
+
+    Isaac starts the renderer in the background, for seconds or minutes after
+    SimulationApp returns. When it is ready it loads the open stage's render
+    settings, which puts every setting back to its default. Settings made
+    before that were lost and settings made after it were kept, so one scene
+    was rendered at f/5 in some runs and at f/10 in others."""
+    import time
+
+    import omni.usd
+    ctx, t0 = omni.usd.get_context(), time.time()
+    while not ctx.get_attached_hydra_engine_names():
+        if time.time() - t0 > timeout:
+            raise RuntimeError(f"the renderer was not ready after {timeout:.0f} s")
+        app.update()
+    ctx.new_stage()         # loads its render settings before it returns
+    app.update()
+    print(f"[render] renderer ready after {time.time() - t0:.0f} s", flush=True)
+
+
+def check_render_settings(spp, ev):
+    """Raise if the renderer no longer has the settings the cell was built
+    with: its images would not be comparable with other runs'."""
+    import carb
+    s = carb.settings.get_settings()
+    want = {"/rtx/post/tonemap/fNumber": 5.0 * 2.0 ** (-ev / 2.0)}
+    if spp > 0:
+        want.update({"/rtx/rendermode": "PathTracing", "/rtx/pathtracing/spp": spp})
+    bad = {k: s.get(k) for k, v in want.items()
+           if (s.get(k) != v if isinstance(v, str) else abs((s.get(k) or 0) - v) > 1e-3)}
+    if bad:
+        raise RuntimeError(f"the renderer's settings were reset: {bad}, expected {want}")
+
+
 def add_table_frame(stage, cell):
     """Legs and stretchers under the worktop: in the studio the slab's
     underside was never in view, in a room it floats. cell: the cell module."""
