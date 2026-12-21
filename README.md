@@ -35,7 +35,7 @@ CaP-Safe runs NVIDIA Isaac Sim 6.0 inside Docker. You need Linux, an NVIDIA GPU 
 Container Toolkit, Docker with BuildKit, about 30 GB of disk and Python 3.10 or later.
 
 ```bash
-git clone https://github.com/zijian0615/CaP-Safe && cd CaP-Safe
+git clone https://github.com/SIDCLab/CaP-Safe && cd CaP-Safe
 pip install -e ".[dev]"            # pytest and numpy for the unit tests; the harness itself needs only the standard library
 ```
 
