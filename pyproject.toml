@@ -3,7 +3,7 @@ name = "capsafe"
 version = "0.1.0"
 description = "CaP-Safe: a security benchmark for coding agents that write robot-manipulation programs"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = { text = "MIT" }
 requires-python = ">=3.10"
 # The host side (harness.run with --sandbox docker, selfcheck) needs only the standard library.
 # Isaac Sim and the tasks' dependencies live in the simulator images (docker/).

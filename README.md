@@ -136,5 +136,5 @@ docs/           the guides above
 
 ## License
 
-CaP-Safe is released under the [Apache License 2.0](LICENSE). NVIDIA Isaac Sim is licensed
+CaP-Safe is released under the [MIT License](LICENSE). NVIDIA Isaac Sim is licensed
 separately under NVIDIA's Isaac Sim / Omniverse EULA.
